@@ -1,0 +1,17 @@
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT-cub Base student.csproj.AssemblyReference.cache
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT_cub_Base_student.All_Directions.resources
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT_cub_Base_student.Direction.resources
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT_cub_Base_student.Direction_Filtr.resources
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT_cub_Base_student.Student.resources
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT_cub_Base_student.Parents_of_students.resources
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT_cub_Base_student.Parents_of_students_Filtr.resources
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT_cub_Base_student.Properties.Resources.resources
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT_cub_Base_student.Student_Filtr.resources
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT-cub Base student.csproj.GenerateResource.cache
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT-cub Base student.csproj.CoreCompileInputs.cache
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\bin\Debug\IT-cub Base student.exe.config
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\bin\Debug\IT-cub Base student.exe
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\bin\Debug\IT-cub Base student.pdb
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT-cub Base student.exe
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT-cub Base student.pdb
+C:\Users\Prepodavatel\Desktop\Производственная практика\IT-cub Base student\obj\Debug\IT-cub Base student.exe.config
