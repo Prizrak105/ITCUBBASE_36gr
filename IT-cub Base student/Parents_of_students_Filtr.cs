@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Text;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace IT_cub_Base_student
 {
@@ -27,11 +30,9 @@ namespace IT_cub_Base_student
                 {
                     connection.Open();
 
-                    // Загружаем уникальные ФИО отцов и матерей
                     LoadUniqueValues(connection, "Father", comboBox1);
                     LoadUniqueValues(connection, "Mother", comboBox2);
 
-                    // Загружаем места работы (объединенный список)
                     comboBox3.Items.Clear();
                     string queryFathers = "SELECT DISTINCT [Place_of_work_Father] FROM dbo.parents_of_students WHERE [Place_of_work_Father] IS NOT NULL";
                     using (SqlCommand cmd = new SqlCommand(queryFathers, connection))
@@ -55,7 +56,6 @@ namespace IT_cub_Base_student
                         }
                     }
 
-                    // НАСТРОЙКА: Загружаем ФИО студентов из связанной таблицы Student
                     if (comboBox4 != null)
                     {
                         comboBox4.Items.Clear();
@@ -95,8 +95,6 @@ namespace IT_cub_Base_student
 
         private void Conclusion_Click(object sender, EventArgs e)
         {
-            // Изменяем базовый SQL-запрос. Добавляем INNER JOIN с таблицей Student, 
-            // чтобы фильтровать по имени и сразу выводить ФИО ученика в результат
             string query = @"SELECT p.*, s.StudentFIO 
                              FROM dbo.parents_of_students p
                              INNER JOIN dbo.Student s ON p.StudentID = s.StudentID 
@@ -122,7 +120,6 @@ namespace IT_cub_Base_student
                 command.Parameters.AddWithValue("@Work", comboBox3.Text);
             }
 
-            // НАСТРОЙКА: Добавляем фильтрацию по выбранному ФИО ученика
             if (comboBox4 != null && !string.IsNullOrWhiteSpace(comboBox4.Text))
             {
                 query += " AND s.StudentFIO LIKE @StudentFIO";
@@ -154,7 +151,6 @@ namespace IT_cub_Base_student
         {
             if (dataGridView1.Columns.Count == 0) return;
 
-            // Названия для стандартных колонок
             if (dataGridView1.Columns.Contains("ParentsID"))
                 dataGridView1.Columns["ParentsID"].HeaderText = "ID Родителей";
 
@@ -188,11 +184,9 @@ namespace IT_cub_Base_student
             if (dataGridView1.Columns.Contains("Phone_number"))
                 dataGridView1.Columns["Phone_number"].HeaderText = "Номер телефона";
 
-            // НАСТРОЙКА: Скрываем системный числовой ID, чтобы он не путал пользователя
             if (dataGridView1.Columns.Contains("StudentID"))
                 dataGridView1.Columns["StudentID"].Visible = false;
 
-            // НАСТРОЙКА: Переименовываем текстовое поле ФИО, которое пришло из JOIN
             if (dataGridView1.Columns.Contains("StudentFIO"))
                 dataGridView1.Columns["StudentFIO"].HeaderText = "ФИО Ученика";
         }
@@ -202,6 +196,108 @@ namespace IT_cub_Base_student
             Parents_of_students parentsForm = new Parents_of_students();
             parentsForm.Show();
             this.Close();
+        }
+
+        private void btnExportToExcel_Click(object sender, EventArgs e)
+        {
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "Книга Excel (*.csv)|*.csv";
+                sfd.FileName = "Отфильтрованный_список_родителей.csv";
+                sfd.Title = "Выгрузка результатов фильтра родителей в Excel";
+
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        string baseQuery = @"
+                    SELECT 
+                        p.ParentsID, 
+                        s.StudentFIO, 
+                        p.Father, 
+                        p.Place_of_work_Father, 
+                        p.Post_Father, 
+                        p.Mother, 
+                        p.Place_of_work_Mother, 
+                        p.Post_Mother, 
+                        p.Home_address, 
+                        p.Phone_number 
+                    FROM Parents_of_students p
+                    LEFT JOIN Student s ON p.StudentID = s.StudentID
+                    WHERE 1=1";
+
+                        using (System.Data.SqlClient.SqlCommand cmd = new System.Data.SqlClient.SqlCommand())
+                        {
+                            if (!string.IsNullOrWhiteSpace(comboBox1.Text))
+                            {
+                                baseQuery += " AND p.Father LIKE @father";
+                                cmd.Parameters.AddWithValue("@father", "%" + comboBox1.Text.Trim() + "%");
+                            }
+                            if (!string.IsNullOrWhiteSpace(comboBox2.Text))
+                            {
+                                baseQuery += " AND p.Mother LIKE @mother";
+                                cmd.Parameters.AddWithValue("@mother", "%" + comboBox2.Text.Trim() + "%");
+                            }
+                            if (!string.IsNullOrWhiteSpace(comboBox3.Text))
+                            {
+                                baseQuery += " AND (p.Place_of_work_Father LIKE @work OR p.Place_of_work_Mother LIKE @work)";
+                                cmd.Parameters.AddWithValue("@work", "%" + comboBox3.Text.Trim() + "%");
+                            }
+                            if (!string.IsNullOrWhiteSpace(comboBox4.Text))
+                            {
+                                baseQuery += " AND s.StudentFIO LIKE @student";
+                                cmd.Parameters.AddWithValue("@student", "%" + comboBox4.Text.Trim() + "%");
+                            }
+
+                            string connectionString = this.parents_of_studentsTableAdapter1.Connection.ConnectionString;
+                            using (System.Data.SqlClient.SqlConnection conn = new System.Data.SqlClient.SqlConnection(connectionString))
+                            {
+                                cmd.Connection = conn;
+                                cmd.CommandText = baseQuery;
+
+                                using (System.Data.SqlClient.SqlDataAdapter da = new System.Data.SqlClient.SqlDataAdapter(cmd))
+                                {
+                                    DataTable dt = new DataTable();
+                                    da.Fill(dt);
+
+                                    if (dt.Rows.Count == 0)
+                                    {
+                                        MessageBox.Show("По данным критериям записи не найдены. Нечего выгружать!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                        return;
+                                    }
+                                    StringBuilder sb = new StringBuilder();
+                                    sb.AppendLine("ID Родителей;ФИО Ученика;ФИО Отца;Место работы отца;Должность отца;ФИО Матери;Место работы матери;Должность матери;Домашний адрес;Номер телефона");
+                                    foreach (DataRow row in dt.Rows)
+                                    {
+                                        List<string> cells = new List<string>();
+                                        foreach (var item in row.ItemArray)
+                                        {
+                                            string value = item != null ? item.ToString() : "";
+                                            value = value.Replace(";", " ").Replace("\r", " ").Replace("\n", " ");
+                                            cells.Add(value);
+                                        }
+                                        sb.AppendLine(string.Join(";", cells));
+                                    }
+
+                                    byte[] bom = new byte[] { 0xEF, 0xBB, 0xBF };
+                                    using (var fs = new System.IO.FileStream(sfd.FileName, System.IO.FileMode.Create))
+                                    {
+                                        fs.Write(bom, 0, bom.Length);
+                                        byte[] data = Encoding.UTF8.GetBytes(sb.ToString());
+                                        fs.Write(data, 0, data.Length);
+                                    }
+
+                                    MessageBox.Show($"Успешно выгружено строк: {dt.Rows.Count}!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Ошибка при экспорте данных фильтра: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
         }
     }
 }

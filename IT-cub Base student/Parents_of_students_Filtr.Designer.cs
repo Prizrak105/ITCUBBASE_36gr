@@ -39,6 +39,8 @@
             this.comboBox3 = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.comboBox4 = new System.Windows.Forms.ComboBox();
+            this.btnExportToExcel = new System.Windows.Forms.Button();
+            this.parents_of_studentsTableAdapter1 = new IT_cub_Base_student.Student_databaseDataSetTableAdapters.Parents_of_studentsTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -168,11 +170,28 @@
             this.comboBox4.Size = new System.Drawing.Size(431, 37);
             this.comboBox4.TabIndex = 20;
             // 
+            // btnExportToExcel
+            // 
+            this.btnExportToExcel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnExportToExcel.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnExportToExcel.Location = new System.Drawing.Point(790, 21);
+            this.btnExportToExcel.Name = "btnExportToExcel";
+            this.btnExportToExcel.Size = new System.Drawing.Size(348, 74);
+            this.btnExportToExcel.TabIndex = 21;
+            this.btnExportToExcel.Text = "Вывод в Excel ";
+            this.btnExportToExcel.UseVisualStyleBackColor = true;
+            this.btnExportToExcel.Click += new System.EventHandler(this.btnExportToExcel_Click);
+            // 
+            // parents_of_studentsTableAdapter1
+            // 
+            this.parents_of_studentsTableAdapter1.ClearBeforeFill = true;
+            // 
             // Parents_of_students_Filtr
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1154, 679);
+            this.Controls.Add(this.btnExportToExcel);
             this.Controls.Add(this.comboBox4);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.comboBox3);
@@ -207,5 +226,7 @@
         private System.Windows.Forms.ComboBox comboBox3;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.ComboBox comboBox4;
+        private System.Windows.Forms.Button btnExportToExcel;
+        private Student_databaseDataSetTableAdapters.Parents_of_studentsTableAdapter parents_of_studentsTableAdapter1;
     }
 }

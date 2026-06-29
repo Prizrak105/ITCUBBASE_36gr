@@ -48,6 +48,7 @@
             this.comboBox5 = new System.Windows.Forms.ComboBox();
             this.label6 = new System.Windows.Forms.Label();
             this.comboBox6 = new System.Windows.Forms.ComboBox();
+            this.btnExportToExcel = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.student_databaseDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.studentBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -243,11 +244,24 @@
             this.comboBox6.Size = new System.Drawing.Size(409, 37);
             this.comboBox6.TabIndex = 20;
             // 
+            // btnExportToExcel
+            // 
+            this.btnExportToExcel.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnExportToExcel.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnExportToExcel.Location = new System.Drawing.Point(932, 28);
+            this.btnExportToExcel.Name = "btnExportToExcel";
+            this.btnExportToExcel.Size = new System.Drawing.Size(171, 74);
+            this.btnExportToExcel.TabIndex = 21;
+            this.btnExportToExcel.Text = "Вывод в Excel ";
+            this.btnExportToExcel.UseVisualStyleBackColor = true;
+            this.btnExportToExcel.Click += new System.EventHandler(this.btnExportToExcel_Click);
+            // 
             // Student_Filtr
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1115, 733);
+            this.Controls.Add(this.btnExportToExcel);
             this.Controls.Add(this.comboBox6);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.comboBox5);
@@ -297,5 +311,6 @@
         private System.Windows.Forms.ComboBox comboBox5;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.ComboBox comboBox6;
+        private System.Windows.Forms.Button btnExportToExcel;
     }
 }

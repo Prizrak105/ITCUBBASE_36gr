@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Text;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace IT_cub_Base_student
 {
@@ -154,6 +157,116 @@ namespace IT_cub_Base_student
             Student mainForm = new Student();
             mainForm.Show();
             this.Close();
+        }
+
+        private void btnExportToExcel_Click(object sender, EventArgs e)
+        {
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "Книга Excel (*.csv)|*.csv";
+                sfd.FileName = "Отфильтрованный_список_IT_куб.csv";
+                sfd.Title = "Выгрузка результатов фильтра в Excel";
+
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        string baseQuery = "SELECT StudentID, StudentFIO, Students_age, Students_date_of_birth, Educational_institution, School_class, Childs_SNILS, Preventive_accounting FROM Student WHERE 1=1";
+
+                        using (System.Data.SqlClient.SqlCommand cmd = new System.Data.SqlClient.SqlCommand())
+                        {
+                            if (!string.IsNullOrWhiteSpace(comboBox1.Text))
+                            {
+                                baseQuery += " AND StudentFIO LIKE @fio";
+                                cmd.Parameters.AddWithValue("@fio", "%" + comboBox1.Text.Trim() + "%");
+                            }
+                            if (!string.IsNullOrWhiteSpace(comboBox2.Text))
+                            {
+                                baseQuery += " AND Students_age = @age";
+                                cmd.Parameters.AddWithValue("@age", comboBox2.Text.Trim());
+                            }
+                            if (!string.IsNullOrWhiteSpace(comboBox3.Text))
+                            {
+                                baseQuery += " AND Students_date_of_birth = @dob";
+                                cmd.Parameters.AddWithValue("@dob", comboBox3.Text.Trim());
+                            }
+                            if (!string.IsNullOrWhiteSpace(comboBox4.Text))
+                            {
+                                baseQuery += " AND Educational_institution LIKE @school";
+                                cmd.Parameters.AddWithValue("@school", "%" + comboBox4.Text.Trim() + "%");
+                            }
+                            if (!string.IsNullOrWhiteSpace(comboBox5.Text))
+                            {
+                                baseQuery += " AND School_class = @class";
+                                cmd.Parameters.AddWithValue("@class", comboBox5.Text.Trim());
+                            }
+                            if (!string.IsNullOrWhiteSpace(comboBox6.Text))
+                            {
+                                baseQuery += " AND Childs_SNILS LIKE @snils";
+                                cmd.Parameters.AddWithValue("@snils", "%" + comboBox6.Text.Trim() + "%");
+                            }
+
+                            if (checkBox1.Checked)
+                            {
+                                baseQuery += " AND Preventive_accounting = 'Да'";
+                            }
+
+                            string connectionString = this.studentTableAdapter.Connection.ConnectionString;
+                            using (System.Data.SqlClient.SqlConnection conn = new System.Data.SqlClient.SqlConnection(connectionString))
+                            {
+                                cmd.Connection = conn;
+                                cmd.CommandText = baseQuery;
+
+                                using (System.Data.SqlClient.SqlDataAdapter da = new System.Data.SqlClient.SqlDataAdapter(cmd))
+                                {
+                                    DataTable dt = new DataTable();
+                                    da.Fill(dt);
+
+                                    if (dt.Rows.Count == 0)
+                                    {
+                                        MessageBox.Show("По данным критериям ученики не найдены. Нечего выгружать!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                        return;
+                                    }
+
+                                    StringBuilder sb = new StringBuilder();
+
+                                    sb.AppendLine("ID Ученика;ФИО Ученика;Возраст;Дата рождения;Образовательное учреждение;Школьный класс;СНИЛС;Проф. учет");
+
+                                    foreach (DataRow row in dt.Rows)
+                                    {
+                                        List<string> cells = new List<string>();
+                                        foreach (var item in row.ItemArray)
+                                        {
+                                            string value = item != null ? item.ToString() : "";
+                                            if (item is DateTime dateTimeValue)
+                                            {
+                                                value = dateTimeValue.ToString("dd.MM.yyyy");
+                                            }
+                                            value = value.Replace(";", " ").Replace("\r", " ").Replace("\n", " ");
+                                            cells.Add(value);
+                                        }
+                                        sb.AppendLine(string.Join(";", cells));
+                                    }
+
+                                    byte[] bom = new byte[] { 0xEF, 0xBB, 0xBF };
+                                    using (var fs = new System.IO.FileStream(sfd.FileName, System.IO.FileMode.Create))
+                                    {
+                                        fs.Write(bom, 0, bom.Length);
+                                        byte[] data = Encoding.UTF8.GetBytes(sb.ToString());
+                                        fs.Write(data, 0, data.Length);
+                                    }
+
+                                    MessageBox.Show($"Успешно выгружено записей: {dt.Rows.Count}!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                }
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Ошибка при экспорте отфильтрованных данных: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
         }
     }
 }

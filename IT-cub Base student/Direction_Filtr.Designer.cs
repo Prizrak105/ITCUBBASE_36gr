@@ -39,6 +39,8 @@
             this.comboBox2 = new System.Windows.Forms.ComboBox();
             this.comboBox3 = new System.Windows.Forms.ComboBox();
             this.comboBox4 = new System.Windows.Forms.ComboBox();
+            this.btnExportToExcel = new System.Windows.Forms.Button();
+            this.directionTableAdapter1 = new IT_cub_Base_student.Student_databaseDataSetTableAdapters.DirectionTableAdapter();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -85,7 +87,7 @@
             // Conclusion
             // 
             this.Conclusion.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Conclusion.Location = new System.Drawing.Point(946, 113);
+            this.Conclusion.Location = new System.Drawing.Point(946, 97);
             this.Conclusion.Name = "Conclusion";
             this.Conclusion.Size = new System.Drawing.Size(198, 77);
             this.Conclusion.TabIndex = 8;
@@ -96,7 +98,7 @@
             // Back
             // 
             this.Back.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Back.Location = new System.Drawing.Point(946, 12);
+            this.Back.Location = new System.Drawing.Point(1150, 97);
             this.Back.Name = "Back";
             this.Back.Size = new System.Drawing.Size(198, 77);
             this.Back.TabIndex = 9;
@@ -115,7 +117,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(1126, 521);
+            this.dataGridView1.Size = new System.Drawing.Size(1330, 521);
             this.dataGridView1.TabIndex = 10;
             // 
             // comboBox1
@@ -154,11 +156,27 @@
             this.comboBox4.Size = new System.Drawing.Size(498, 37);
             this.comboBox4.TabIndex = 14;
             // 
+            // btnExportToExcel
+            // 
+            this.btnExportToExcel.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnExportToExcel.Location = new System.Drawing.Point(946, 14);
+            this.btnExportToExcel.Name = "btnExportToExcel";
+            this.btnExportToExcel.Size = new System.Drawing.Size(402, 77);
+            this.btnExportToExcel.TabIndex = 19;
+            this.btnExportToExcel.Text = "Вывод в Excel ";
+            this.btnExportToExcel.UseVisualStyleBackColor = true;
+            this.btnExportToExcel.Click += new System.EventHandler(this.btnExportToExcel_Click);
+            // 
+            // directionTableAdapter1
+            // 
+            this.directionTableAdapter1.ClearBeforeFill = true;
+            // 
             // Direction_Filtr
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1156, 738);
+            this.ClientSize = new System.Drawing.Size(1360, 738);
+            this.Controls.Add(this.btnExportToExcel);
             this.Controls.Add(this.comboBox4);
             this.Controls.Add(this.comboBox3);
             this.Controls.Add(this.comboBox2);
@@ -193,5 +211,7 @@
         private System.Windows.Forms.ComboBox comboBox2;
         private System.Windows.Forms.ComboBox comboBox3;
         private System.Windows.Forms.ComboBox comboBox4;
+        private System.Windows.Forms.Button btnExportToExcel;
+        private Student_databaseDataSetTableAdapters.DirectionTableAdapter directionTableAdapter1;
     }
 }

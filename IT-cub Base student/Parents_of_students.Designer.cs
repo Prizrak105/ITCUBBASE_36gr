@@ -53,6 +53,7 @@
             this.Add = new System.Windows.Forms.Button();
             this.parents_of_studentsTableAdapter = new IT_cub_Base_student.Student_databaseDataSetTableAdapters.Parents_of_studentsTableAdapter();
             this.studentTableAdapter1 = new IT_cub_Base_student.Student_databaseDataSetTableAdapters.StudentTableAdapter();
+            this.btnExportToExcel = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.parentsofstudentsBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.student_databaseDataSet)).BeginInit();
@@ -95,7 +96,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(1013, 458);
+            this.dataGridView1.Size = new System.Drawing.Size(1101, 458);
             this.dataGridView1.TabIndex = 14;
             // 
             // parentsIDDataGridViewTextBoxColumn
@@ -207,7 +208,7 @@
             // 
             this.All_Directions.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.All_Directions.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.All_Directions.Location = new System.Drawing.Point(692, 558);
+            this.All_Directions.Location = new System.Drawing.Point(780, 558);
             this.All_Directions.Name = "All_Directions";
             this.All_Directions.Size = new System.Drawing.Size(334, 74);
             this.All_Directions.TabIndex = 13;
@@ -219,7 +220,7 @@
             // 
             this.Direction.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.Direction.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Direction.Location = new System.Drawing.Point(352, 558);
+            this.Direction.Location = new System.Drawing.Point(396, 558);
             this.Direction.Name = "Direction";
             this.Direction.Size = new System.Drawing.Size(334, 74);
             this.Direction.TabIndex = 12;
@@ -280,11 +281,23 @@
             // 
             this.studentTableAdapter1.ClearBeforeFill = true;
             // 
+            // btnExportToExcel
+            // 
+            this.btnExportToExcel.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnExportToExcel.Location = new System.Drawing.Point(941, 12);
+            this.btnExportToExcel.Name = "btnExportToExcel";
+            this.btnExportToExcel.Size = new System.Drawing.Size(226, 74);
+            this.btnExportToExcel.TabIndex = 16;
+            this.btnExportToExcel.Text = "Вывод в Excel ";
+            this.btnExportToExcel.UseVisualStyleBackColor = true;
+            this.btnExportToExcel.Click += new System.EventHandler(this.btnExportToExcel_Click);
+            // 
             // Parents_of_students
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1045, 649);
+            this.ClientSize = new System.Drawing.Size(1133, 649);
+            this.Controls.Add(this.btnExportToExcel);
             this.Controls.Add(this.Filtr);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.All_Directions);
@@ -330,5 +343,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn homeaddressDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn phonenumberDataGridViewTextBoxColumn;
         private Student_databaseDataSetTableAdapters.StudentTableAdapter studentTableAdapter1;
+        private System.Windows.Forms.Button btnExportToExcel;
     }
 }

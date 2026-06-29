@@ -52,6 +52,7 @@
             this.student_databaseDataSet = new IT_cub_Base_student.Student_databaseDataSet();
             this.studentTableAdapter = new IT_cub_Base_student.Student_databaseDataSetTableAdapters.StudentTableAdapter();
             this.Filtr = new System.Windows.Forms.Button();
+            this.btnExportToExcel = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.studentBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.student_databaseDataSet)).BeginInit();
@@ -106,7 +107,7 @@
             // 
             this.Direction.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.Direction.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.Direction.Location = new System.Drawing.Point(307, 557);
+            this.Direction.Location = new System.Drawing.Point(395, 557);
             this.Direction.Name = "Direction";
             this.Direction.Size = new System.Drawing.Size(334, 74);
             this.Direction.TabIndex = 4;
@@ -118,7 +119,7 @@
             // 
             this.All_Directions.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.All_Directions.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.All_Directions.Location = new System.Drawing.Point(601, 557);
+            this.All_Directions.Location = new System.Drawing.Point(778, 557);
             this.All_Directions.Name = "All_Directions";
             this.All_Directions.Size = new System.Drawing.Size(334, 74);
             this.All_Directions.TabIndex = 5;
@@ -152,7 +153,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(922, 458);
+            this.dataGridView1.Size = new System.Drawing.Size(1099, 458);
             this.dataGridView1.TabIndex = 6;
             // 
             // studentIDDataGridViewTextBoxColumn
@@ -264,11 +265,23 @@
             this.Filtr.UseVisualStyleBackColor = true;
             this.Filtr.Click += new System.EventHandler(this.Filtr_Click);
             // 
+            // btnExportToExcel
+            // 
+            this.btnExportToExcel.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnExportToExcel.Location = new System.Drawing.Point(940, 12);
+            this.btnExportToExcel.Name = "btnExportToExcel";
+            this.btnExportToExcel.Size = new System.Drawing.Size(226, 74);
+            this.btnExportToExcel.TabIndex = 8;
+            this.btnExportToExcel.Text = "Вывод в Excel ";
+            this.btnExportToExcel.UseVisualStyleBackColor = true;
+            this.btnExportToExcel.Click += new System.EventHandler(this.btnExportToExcel_Click);
+            // 
             // Student
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(950, 643);
+            this.ClientSize = new System.Drawing.Size(1127, 643);
+            this.Controls.Add(this.btnExportToExcel);
             this.Controls.Add(this.Filtr);
             this.Controls.Add(this.dataGridView1);
             this.Controls.Add(this.All_Directions);
@@ -313,6 +326,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn childsSNILSDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn additionalEducationcertificatenumberDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn preventiveaccountingDataGridViewTextBoxColumn;
+        private System.Windows.Forms.Button btnExportToExcel;
     }
 }
 

@@ -85,5 +85,72 @@ namespace IT_cub_Base_student
                 MessageBox.Show($"Ошибка при сохранении: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void btnExportToExcel_Click(object sender, EventArgs e)
+        {
+            if (dataGridView1.Rows.Count == 0)
+            {
+                MessageBox.Show("Нет данных для выгрузки в Excel!", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "Книга Excel (*.csv)|*.csv";
+                sfd.FileName = "Список_обучающихся_IT_куб.csv";
+                sfd.Title = "Сохранение данных в Excel";
+
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        StringBuilder sb = new StringBuilder();
+
+                        List<string> headers = new List<string>();
+                        foreach (DataGridViewColumn col in dataGridView1.Columns)
+                        {
+                            if (col.Visible)
+                            {
+                                headers.Add(col.HeaderText.Replace(";", " "));
+                            }
+                        }
+                        sb.AppendLine(string.Join(";", headers));
+
+                        foreach (DataGridViewRow row in dataGridView1.Rows)
+                        {
+                            if (!row.IsNewRow)
+                            {
+                                List<string> cells = new List<string>();
+                                foreach (DataGridViewCell cell in row.Cells)
+                                {
+                                    if (cell.OwningColumn.Visible)
+                                    {
+                                        string cellValue = cell.FormattedValue != null ? cell.FormattedValue.ToString() : "";
+
+                                        cellValue = cellValue.Replace(";", " ").Replace("\r", " ").Replace("\n", " ");
+                                        cells.Add(cellValue);
+                                    }
+                                }
+                                sb.AppendLine(string.Join(";", cells));
+                            }
+                        }
+
+                        byte[] bom = new byte[] { 0xEF, 0xBB, 0xBF };
+                        using (var fs = new System.IO.FileStream(sfd.FileName, System.IO.FileMode.Create))
+                        {
+                            fs.Write(bom, 0, bom.Length);
+                            byte[] data = Encoding.UTF8.GetBytes(sb.ToString());
+                            fs.Write(data, 0, data.Length);
+                        }
+
+                        MessageBox.Show("Список студентов успешно сохранен для Excel!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Не удалось выгрузить файл: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+        }
     }
 }
